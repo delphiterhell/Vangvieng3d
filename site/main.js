@@ -195,7 +195,7 @@ function startJourney(flight) {
     .fromTo(".opening__title span", { yPercent: 110 }, {
       yPercent: 0, duration: span(CUT.title), ease: "power3.out"
     }, cut(CUT.title[0]))
-    .fromTo(".opening__lead, .opening__body p", { autoAlpha: 0, y: 26 }, {
+    .fromTo(".opening__lead, .opening__steps li", { autoAlpha: 0, y: 26 }, {
       autoAlpha: 1, y: 0, duration: span(CUT.text) * 0.7, stagger: span(CUT.text) * 0.15, ease: "power2.out"
     }, cut(CUT.text[0]))
     .set({}, {}, cut(1));

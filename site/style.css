@@ -1,14 +1,6 @@
 /* Vang Vieng Adventures — homepage immersiva
    Palette, caratteri, motivo tessile e grana vengono dal sito originale. */
 
-@font-face {
-  font-family: "Black Mango";
-  src: url("assets/fonts/BlackMango-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 *,
 *::before,
 *::after {
@@ -26,20 +18,42 @@
   --ink-15: rgba(36, 33, 29, .15);
   --cream-80: rgba(241, 231, 210, .8);
 
-  /* Caratteri */
-  --serif: "Black Mango", "Instrument Serif", Georgia, serif;
-  --sans:  "Cutive Mono", ui-monospace, "Courier New", monospace;
-  --display: "Cutive Mono", ui-monospace, monospace;
-  --title: "Black Mango", "Instrument Serif", Georgia, serif;
+  --ink-80: rgba(36, 33, 29, .8);
 
-  --fs-body: clamp(15px, 1.05vw, 17px);
+  /* Caratteri: Viaoda Libre per i titoli, Manrope per i testi.
+     Il monospaziato resta solo per coordinate e dettagli cartografici */
+  --serif: "Viaoda Libre", Georgia, serif;
+  --title: var(--serif);
+  --sans:  "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --mono:  "Cutive Mono", ui-monospace, "Courier New", monospace;
 
-  /* Spazi */
-  --gutter:   clamp(20px, 5vw, 76px);
-  --space-s:  clamp(16px, 2vw, 28px);
-  --space-m:  clamp(32px, 4vw, 64px);
-  --space-xl: clamp(96px, 12vw, 190px);
-  --maxw:     1480px;
+  /* Regolazioni del carattere dei titoli (cambiano con la proposta tipografica) */
+  /* Viaoda Libre ha un solo peso: 400 anche per le voci "forti" */
+  --title-w: 400;
+  --title-w-strong: 400;
+  --title-track: -.015em;
+  --title-lead: 1.06;
+  --title-settings: normal;
+
+  /* Scala tipografica (valori desktop indicativi a 1440 px tra parentesi) */
+  --fs-hero:  clamp(3rem, 1.75rem + 4.2vw, 6.25rem);      /* ~88 px */
+  --fs-h2:    clamp(2.25rem, 1.25rem + 2.9vw, 4rem);      /* ~62 px */
+  --fs-h3:    clamp(1.375rem, 1.1rem + .8vw, 1.875rem);   /* ~29 px */
+  --fs-value: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);    /* ~42 px */
+  --fs-lead:  clamp(1.25rem, 1.05rem + .65vw, 1.625rem);  /* ~26 px */
+  --fs-body:  clamp(1rem, .94rem + .22vw, 1.125rem);      /* 18 px */
+  --fs-small: clamp(.875rem, .84rem + .1vw, .9375rem);    /* 15 px */
+  --fs-nav:   clamp(.9375rem, .9rem + .1vw, 1rem);        /* 15–16 px */
+  --fs-label: .8125rem;                                   /* 13 px */
+
+  /* Spazi e griglia: un contenitore unico da 1360 px per tutte le sezioni */
+  --gutter:   clamp(20px, 6.25vw - 4px, 64px);
+  --col-gap:  clamp(16px, 2vw, 32px);
+  --space-s:  clamp(16px, 1.6vw, 24px);
+  --space-m:  clamp(28px, 3vw, 48px);
+  --space-xl: clamp(72px, 8vw, 128px);
+  --maxw:     1360px;
+  --edge:     max(var(--gutter), calc((100% - var(--maxw)) / 2));
   --header-h: 84px;
 
   /* Tutto lento e morbido, niente di elastico */
@@ -86,7 +100,7 @@ body {
   font-family: var(--sans);
   font-size: var(--fs-body);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -106,14 +120,15 @@ body::before {
 }
 
 img, svg { display: block; max-width: 100%; }
-h1, h2, p, ul, figure { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ol { padding: 0; list-style: none; }
 ul { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--saffron); color: var(--ink); }
 
 .container {
   width: 100%;
-  max-width: var(--maxw);
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -131,6 +146,65 @@ a { color: inherit; text-decoration: none; }
 }
 
 .skip:focus { transform: none; }
+
+/* Titoli: un solo carattere, dritto, senza parole colorate */
+.h-display {
+  font-family: var(--title);
+  font-weight: var(--title-w);
+  font-variation-settings: var(--title-settings);
+  font-size: var(--fs-h2);
+  line-height: var(--title-lead);
+  letter-spacing: var(--title-track);
+}
+
+/* Occhiello sopra i titoli */
+.label {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--lacquer);
+}
+
+/* Pulsante: bordo sottile, si riempie al passaggio. Angoli vivi, nessuna ombra */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 28px;
+  border: 1px solid currentColor;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .5s var(--ease-slow), color .5s var(--ease-slow), border-color .5s var(--ease-slow);
+}
+
+.button svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform .6s var(--ease-out);
+}
+
+.button:hover svg,
+.button:focus-visible svg { transform: translate(2px, -2px); }
+
+/* Azione principale: pieno in rosso mattone, inchiostro al passaggio */
+.button--ink { background-color: var(--lacquer); border-color: var(--lacquer); color: var(--cream); }
+.button--ink:hover,
+.button--ink:focus-visible { background-color: var(--ink); border-color: var(--ink); color: var(--cream); }
+
+.button--light { color: var(--cream); border-color: rgba(241, 231, 210, .7); }
+.button--light:hover,
+.button--light:focus-visible { background-color: var(--cream); border-color: var(--cream); color: var(--ink); }
 
 .motif {
   display: block;
@@ -153,7 +227,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: space-between;
   height: var(--header-h);
-  padding-inline: var(--gutter);
+  padding-inline: var(--edge);
   color: var(--cream);
   transition: color .8s var(--ease-slow);
 }
@@ -172,20 +246,20 @@ a { color: inherit; text-decoration: none; }
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--display);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .14em;
-  line-height: 1.2;
+  gap: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.25;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .logo__mark {
   flex: none;
-  width: 17px;
-  height: 23px;
+  width: 19px;
+  height: 26px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.2;
@@ -195,27 +269,38 @@ a { color: inherit; text-decoration: none; }
 
 .logo__mark .logo__basket { fill: var(--saffron); stroke: none; }
 .logo__text { display: grid; }
-.logo__text > span:last-child { font-weight: 400; opacity: .8; }
+.logo__text > span:last-child { font-weight: 500; opacity: .8; }
 
 .nav__list {
   display: flex;
   align-items: baseline;
-  gap: clamp(18px, 2.2vw, 34px);
+  gap: clamp(22px, 2.6vw, 40px);
 }
 
 .nav__list a {
-  font-size: 13px;
-  letter-spacing: .01em;
+  font-size: var(--fs-nav);
+  font-weight: 500;
   padding-block: 6px;
-  opacity: .82;
+  opacity: .9;
   transition: opacity .5s var(--ease-slow), color .8s var(--ease-slow);
 }
 
 .nav__list a:hover,
 .nav__list a:focus-visible { opacity: 1; }
 
-.nav__list .nav__book { color: var(--saffron); opacity: 1; }
+.nav__list .nav__book {
+  padding: 9px 18px;
+  border: 1px solid currentColor;
+  color: var(--saffron);
+  font-weight: 600;
+  opacity: 1;
+  transition: background-color .5s var(--ease-slow), color .5s var(--ease-slow), border-color .5s var(--ease-slow);
+}
 .is-paper .nav__list .nav__book { color: var(--lacquer); }
+.nav__list .nav__book:hover,
+.nav__list .nav__book:focus-visible { background-color: var(--saffron); border-color: var(--saffron); color: var(--ink); }
+.is-paper .nav__list .nav__book:hover,
+.is-paper .nav__list .nav__book:focus-visible { background-color: var(--lacquer); border-color: var(--lacquer); color: var(--cream); }
 
 /* ---------- Viaggio: palco condiviso ---------- */
 
@@ -305,23 +390,22 @@ a { color: inherit; text-decoration: none; }
   opacity: 1;
 }
 
-/* Ombra morbida dietro al titolo: sfuma insieme a lui quando parte il flyby */
+/* Velatura per la leggibilità di header e titolo: sfuma insieme al titolo quando parte il flyby */
 .hero__shade {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 55% 45% at 18% 28%, rgba(24, 21, 18, .42) 0%, rgba(24, 21, 18, 0) 100%),
-    linear-gradient(180deg, rgba(24, 21, 18, .5) 0%, rgba(24, 21, 18, .12) 30%, rgba(24, 21, 18, 0) 50%),
-    linear-gradient(0deg, rgba(24, 21, 18, .55) 0%, rgba(24, 21, 18, 0) 34%);
+    linear-gradient(180deg, rgba(24, 21, 18, .45) 0%, rgba(24, 21, 18, 0) 22%),
+    linear-gradient(0deg, rgba(24, 21, 18, .72) 0%, rgba(24, 21, 18, .38) 30%, rgba(24, 21, 18, 0) 58%);
 }
 
+/* Titolo in basso a sinistra, sul contenitore comune: la mongolfiera resta libera al centro */
 .hero__content {
   position: absolute;
-  top: clamp(100px, 14vh, 170px);
-  bottom: clamp(28px, 6vh, 64px);
-  left: var(--gutter);
-  right: var(--gutter);
+  left: var(--edge);
+  right: var(--edge);
+  bottom: clamp(48px, 9vh, 104px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -329,12 +413,12 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero__title {
-  --hero-size: clamp(2rem, 3.8vw, 4.3rem);
   font-family: var(--title);
-  font-weight: 400;
-  font-size: var(--hero-size);
-  line-height: 1.04;
-  letter-spacing: -.03em;
+  font-weight: var(--title-w);
+  font-variation-settings: var(--title-settings);
+  font-size: var(--fs-hero);
+  line-height: calc(var(--title-lead) - .06);
+  letter-spacing: calc(var(--title-track) - .005em);
   color: var(--cream);
 }
 
@@ -343,33 +427,39 @@ a { color: inherit; text-decoration: none; }
   animation: title-in 1.8s var(--ease-out) .25s both;
 }
 
-.hero__line--second {
-  padding-left: .9em;
-  font-size: 1.1em;
-  color: var(--saffron);
-  animation-delay: .42s;
-}
+.hero__line + .hero__line { animation-delay: .42s; }
+
+/* Seconda riga spostata a destra: un solo gesto di composizione, niente colore o corsivo */
+.hero__line--offset { padding-left: .9em; color: var(--saffron); }
 
 .hero__sub {
-  max-width: 27ch;
-  margin-top: auto;
-  font-size: 13.5px;
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--cream-80);
-  animation: title-in 1.8s var(--ease-out) .8s both;
+  max-width: 38ch;
+  margin-top: clamp(18px, 2.4vh, 28px);
+  font-size: var(--fs-lead);
+  font-size: clamp(1.0625rem, .98rem + .35vw, 1.3125rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(241, 231, 210, .92);
+  animation: title-in 1.8s var(--ease-out) .7s both;
+}
+
+.hero__cta {
+  margin-top: clamp(24px, 3.6vh, 40px);
+  pointer-events: auto;
+  animation: title-in 1.8s var(--ease-out) .9s both;
 }
 
 .hero__coords {
   position: absolute;
-  right: var(--gutter);
-  bottom: clamp(28px, 6vh, 64px);
+  right: var(--edge);
+  bottom: clamp(48px, 9vh, 104px);
   text-align: right;
-  font-size: 10px;
-  letter-spacing: .06em;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .04em;
   line-height: 1.7;
   font-variant-numeric: tabular-nums;
-  color: rgba(241, 231, 210, .55);
+  color: rgba(241, 231, 210, .72);
 }
 
 @keyframes title-in {
@@ -390,10 +480,11 @@ a { color: inherit; text-decoration: none; }
   left: 50%;
   bottom: clamp(28px, 6vh, 64px);
   translate: -50% 0;
-  font-size: 10px;
-  letter-spacing: .2em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(241, 231, 210, .7);
+  color: rgba(241, 231, 210, .8);
   transition: opacity .6s ease;
 }
 
@@ -405,7 +496,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   left: 50%;
   bottom: 0;
-  padding-bottom: 28px;
+  padding-bottom: 20px;
   translate: -50% 0;
   display: none;
 }
@@ -419,7 +510,7 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   display: block;
   width: 1px;
-  height: 56px;
+  height: 44px;
   overflow: hidden;
   background: rgba(241, 231, 210, .16);
 }
@@ -438,9 +529,9 @@ a { color: inherit; text-decoration: none; }
   100% { transform: translateY(100%); }
 }
 
-/* ---------- Come inizia ---------- */
+/* ---------- L'esperienza di volo ---------- */
 
-/* Senza scena 3D: una normale sezione su carta, fotografia a sinistra e testo a destra */
+/* Senza scena 3D: una normale sezione su carta, fotografia grande a sinistra e testo a destra */
 .opening {
   position: relative;
   padding-block: var(--space-xl);
@@ -455,14 +546,14 @@ a { color: inherit; text-decoration: none; }
 .opening__grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  column-gap: 24px;
+  column-gap: var(--col-gap);
   align-items: center;
 }
 
 .opening__frame {
   position: relative;
-  grid-column: 1 / 6;
-  aspect-ratio: 4 / 5.3;
+  grid-column: 1 / 8;
+  aspect-ratio: 7 / 6;
   background: var(--jade);
 }
 
@@ -477,25 +568,25 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   max-width: none;
   object-fit: cover;
-  /* fotografia orizzontale in cornice verticale: tiene la mongolfiera al centro */
-  object-position: 0% 50%;
+  /* tiene la mongolfiera dentro l'inquadratura */
+  object-position: 8% 50%;
 }
 
 .opening__text {
-  grid-column: 7 / 13;
+  grid-column: 8 / 13;
+  padding-left: clamp(0px, 2vw, 32px);
 }
 
+/* Il motivo corre per tutta la larghezza del testo, come un bordo tessile */
 .opening__text .motif {
+  width: 100%;
   margin-bottom: var(--space-m);
 }
 
 .opening__title {
   overflow: hidden;
-  font-family: var(--title);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 5.8vw, 6.2rem);
-  line-height: 1.08;
-  letter-spacing: -.03em;
+  margin-top: 14px;
+  padding-bottom: .08em;
 }
 
 .opening__title span {
@@ -504,21 +595,41 @@ a { color: inherit; text-decoration: none; }
 
 .opening__lead {
   margin-top: var(--space-s);
-  max-width: 19ch;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
-  line-height: 1.12;
-  color: var(--lacquer);
+  max-width: 30ch;
+  font-size: var(--fs-body);
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink);
 }
 
-.opening__body {
+/* Tre momenti della mattina, separati da un filo sottile */
+.opening__steps {
+  margin-top: var(--space-m);
+  border-bottom: 1px solid var(--ink-15);
+}
+
+.opening__steps li {
   display: grid;
-  gap: 1em;
-  max-width: 46ch;
-  margin-top: var(--space-s);
-  font-size: clamp(16px, 1.2vw, 18px);
-  line-height: 1.6;
+  grid-template-columns: minmax(7.5rem, 30%) 1fr;
+  column-gap: var(--col-gap);
+  padding-block: clamp(14px, 1.6vw, 20px);
+  border-top: 1px solid var(--ink-15);
+}
+
+.opening__steps strong {
+  font-family: var(--title);
+  font-size: clamp(1.25rem, 1.05rem + .5vw, 1.5rem);
+  font-weight: var(--title-w-strong);
+  font-variation-settings: var(--title-settings);
+  letter-spacing: calc(var(--title-track) / 2);
+  line-height: 1.25;
+}
+
+.opening__steps span {
+  font-size: var(--fs-small);
+  font-size: clamp(.9375rem, .9rem + .15vw, 1.0625rem);
+  line-height: 1.55;
+  color: var(--ink-80);
 }
 
 /* Con la scena attiva la sezione è l'ultima inquadratura del palco: la fotografia
@@ -542,13 +653,14 @@ a { color: inherit; text-decoration: none; }
 
 .journey.is-3d .opening__grid {
   height: 100%;
-  padding-top: calc(var(--header-h) * .6);
+  padding-top: calc(var(--header-h) * .7);
 }
 
 .journey.is-3d .opening__frame {
   position: static;
-  max-height: 72vh;
-  max-height: 72svh;
+  aspect-ratio: auto;
+  height: min(76vh, 820px);
+  height: min(76svh, 820px);
   background: none;
 }
 
@@ -608,10 +720,8 @@ a { color: inherit; text-decoration: none; }
     --photo-x-framed: 12;
   }
 
-  .hero__content { top: clamp(104px, 17svh, 150px); bottom: 96px; }
-  .hero__title { --hero-size: clamp(1.8rem, 8vw, 3rem); }
-  .hero__line--second { padding-left: .6em; }
-  .hero__coords { left: var(--gutter); right: auto; text-align: left; bottom: 52px; }
+  .hero__content { bottom: 104px; }
+  .hero__coords { left: var(--gutter); right: auto; text-align: left; bottom: 44px; font-size: 12px; }
   .hero__coords br { display: none; }
   .scroll-hint { display: none !important; }
   .loader { bottom: 24px; }
@@ -620,14 +730,14 @@ a { color: inherit; text-decoration: none; }
   .journey.is-3d .hero__skip {
     position: absolute;
     right: calc(var(--gutter) - 10px);
-    bottom: 38px;
+    bottom: 30px;
     display: inline-flex;
     align-items: center;
     gap: 10px;
     padding: 14px 10px;
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: .2em;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--cream);
     text-shadow: 0 1px 14px rgba(24, 21, 18, .7);
@@ -643,26 +753,39 @@ a { color: inherit; text-decoration: none; }
   .opening__grid { grid-template-columns: 1fr; row-gap: var(--space-m); }
   .opening__frame,
   .opening__text { grid-column: 1; }
-  .opening__frame { aspect-ratio: 4 / 4.2; }
+  .opening__frame { aspect-ratio: 4 / 3; }
   .opening__figure img { object-position: 12% 50%; }
+  .opening__text { padding-left: 0; }
   .opening__text .motif { margin-bottom: var(--space-s); }
-  .opening__title { font-size: clamp(2.3rem, 11vw, 3.4rem); }
-  .opening__lead { margin-top: 10px; font-size: 1.5rem; }
-  .opening__body { margin-top: 14px; font-size: 15px; line-height: 1.55; }
+  .opening__steps { margin-top: var(--space-s); }
 
   /* Palco: fotografia in alto, testo sotto, tutto in una schermata */
   .journey.is-3d .opening__grid {
     align-content: start;
-    row-gap: 22px;
+    row-gap: 20px;
     padding-top: var(--header-h);
   }
 
   .journey.is-3d .opening__frame {
-    aspect-ratio: auto;
-    height: 38vh;
-    height: 38svh;
-    max-height: none;
+    height: 32vh;
+    height: 32svh;
   }
+
+  .journey.is-3d .opening__text .motif { display: none; }
+  .journey.is-3d .opening__lead { margin-top: 12px; }
+  .journey.is-3d .opening__steps { margin-top: 14px; }
+  .journey.is-3d .opening__steps li { padding-block: 10px; }
+}
+
+/* Telefoni bassi: il palco deve contenere fotografia e passaggi senza tagli */
+@media (max-width: 900px) and (max-height: 740px) {
+  .journey.is-3d .opening__frame { height: 26svh; }
+  .journey.is-3d .opening__lead { display: none; }
+}
+
+/* Tablet: fotografia più bassa, il testo resta nella schermata */
+@media (min-width: 601px) and (max-width: 900px) {
+  .journey.is-3d .opening__frame { height: 40svh; }
 }
 
 @media (max-aspect-ratio: 4 / 5) {
@@ -678,7 +801,8 @@ a { color: inherit; text-decoration: none; }
 /* La scena 3D non parte (vedi main.js): resta la pagina statica, senza animazioni d'ingresso */
 @media (prefers-reduced-motion: reduce) {
   .hero__line,
-  .hero__sub { animation: none; }
+  .hero__sub,
+  .hero__cta { animation: none; }
   .scroll-hint i::after { animation: none; }
 }
 

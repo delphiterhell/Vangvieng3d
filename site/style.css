@@ -390,6 +390,22 @@ a { color: inherit; text-decoration: none; }
   opacity: 1;
 }
 
+/* Smartphone: il palco segue l'area visibile (dvh) e cresce quando la barra degli
+   indirizzi si ritira. Canvas e testi della hero invece restano fermi: il canvas è
+   alto quanto lo schermo senza barre (lvh) e si scopre dal basso, i testi sono
+   ancorati allo schermo con le barre (svh). Così il primo scroll non fa scatti */
+@supports (height: 100svh) {
+  .journey.is-3d .gl,
+  .journey.is-3d .hero__shade {
+    inset: 0 0 auto 0;
+    height: 100lvh;
+  }
+
+  .hero {
+    --bars: calc(100% - 100svh);
+  }
+}
+
 /* Velatura per la leggibilità di header e titolo: sfuma insieme al titolo quando parte il flyby */
 .hero__shade {
   position: absolute;
@@ -405,7 +421,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   left: var(--edge);
   right: var(--edge);
-  bottom: clamp(48px, 9vh, 104px);
+  bottom: calc(var(--bars, 0px) + clamp(48px, 9svh, 104px));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -452,7 +468,7 @@ a { color: inherit; text-decoration: none; }
 .hero__coords {
   position: absolute;
   right: var(--edge);
-  bottom: clamp(48px, 9vh, 104px);
+  bottom: calc(var(--bars, 0px) + clamp(48px, 9svh, 104px));
   text-align: right;
   font-family: var(--mono);
   font-size: 13px;
@@ -720,8 +736,8 @@ a { color: inherit; text-decoration: none; }
     --photo-x-framed: 12;
   }
 
-  .hero__content { bottom: 104px; }
-  .hero__coords { left: var(--gutter); right: auto; text-align: left; bottom: 44px; font-size: 12px; }
+  .hero__content { bottom: calc(var(--bars, 0px) + 104px); }
+  .hero__coords { left: var(--gutter); right: auto; text-align: left; bottom: calc(var(--bars, 0px) + 44px); font-size: 12px; }
   .hero__coords br { display: none; }
   .scroll-hint { display: none !important; }
   .loader { bottom: 24px; }
@@ -730,7 +746,7 @@ a { color: inherit; text-decoration: none; }
   .journey.is-3d .hero__skip {
     position: absolute;
     right: calc(var(--gutter) - 10px);
-    bottom: 30px;
+    bottom: calc(var(--bars, 0px) + 30px);
     display: inline-flex;
     align-items: center;
     gap: 10px;

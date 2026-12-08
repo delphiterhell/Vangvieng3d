@@ -270,8 +270,11 @@ function createScene(canvas, stage, photo) {
   let shot;
   function resize() {
     const style = getComputedStyle(document.documentElement);
+    // L'altezza è quella del canvas, non del palco: su smartphone il canvas è alto
+    // quanto lo schermo senza barre del browser (vedi .gl in style.css), così quando
+    // la barra degli indirizzi si ritira l'inquadratura non viene ricalcolata
     const width = stage.clientWidth;
-    const height = stage.clientHeight;
+    const height = canvas.clientHeight || stage.clientHeight;
     shot = buildShot(width / height, {
       x: parseFloat(style.getPropertyValue("--focus-x")),
       y: parseFloat(style.getPropertyValue("--focus-y"))
